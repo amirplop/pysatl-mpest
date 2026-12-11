@@ -164,6 +164,7 @@ class TestReplacedParameters:
 
         assert len(record) == 1
         assert record[0].category is UserWarning
+        assert record[0].filename == __file__
 
     def test_non_default_random_state_warns_once(self) -> None:
         with pytest.warns(
@@ -174,6 +175,7 @@ class TestReplacedParameters:
 
         assert len(record) == 1
         assert record[0].category is UserWarning
+        assert record[0].filename == __file__
 
     def test_two_replaced_values_warn_once_each(self) -> None:
         with pytest.warns(UserWarning, match=r"of the clusterer is ignored") as record:
